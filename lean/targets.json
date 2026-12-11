@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224008-CC88-ArbitrarilyLongProgressionsOfIntegralFibonacciPrefixMeans",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Does $A$ contain arbitrarily long arithmetic progressions? For every positive integer $k$, do there exist integers $a \\ge 2$ and $d \\ge 1$ such that $a+jd\\in A$ for every integer $j$ with $0\\le j<k$?",
+          "title": "Arbitrarily long arithmetic progressions of integral Fibonacci prefix means",
+          "value": "This result shows that prefix lengths with integral Fibonacci arithmetic means contain arithmetic progressions of every positive length. The common difference may depend on the length."
+        },
+        "zh": {
+          "statement": "集合 $A$ 是否含有任意长的等差数列？具体地说，对每个正整数 $k$，是否存在整数 $a\\ge 2$ 和 $d\\ge 1$，使每个满足 $0\\le j<k$ 的整数 $j$ 都有 $a+jd\\in A$？",
+          "title": "斐波那契前缀算术平均值为整数的长度能否组成任意长的等差数列",
+          "value": "这一结果表明，斐波那契前缀算术平均值为整数的那些前缀长度，能组成任意正整数长度的等差数列。公差可以随项数而变。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sagar Mandal",
+          "Mohan"
+        ],
+        "locator": "Page five, Question One dot Twenty-One, the sentence asking about arbitrarily long arithmetic progressions",
+        "path": "README.md",
+        "prior_credit": "Sagar Mandal and Mohan posed the question and answered it affirmatively in the third part of Theorem One dot Twenty-Two. They constructed infinitely many progressions of every length at least three.",
+        "revision": "86068cd1e65afcdc22ab9d09a36e9ca6ed50ee5c",
+        "sha256": "4063767b1a8e20c911656ba3c14afc1063851fd7d83837bf51760a0e887edf82"
+      },
+      "state": "preparing",
+      "target_digest": "8e7ef02f3f500d1a56357cd36abe8b03d6fcb8024c5a71d65b55b057c57152bb"
+    }
+  }
 }
