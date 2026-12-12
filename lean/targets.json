@@ -15,7 +15,7 @@
       "reading": {
         "en": {
           "statement": "Does $A$ contain arbitrarily long arithmetic progressions? For every positive integer $k$, do there exist integers $a \\ge 2$ and $d \\ge 1$ such that $a+jd\\in A$ for every integer $j$ with $0\\le j<k$?",
-          "title": "Arbitrarily long arithmetic progressions of integral Fibonacci prefix means",
+          "title": "Arbitrarily long arithmetic progressions of Fibonacci prefix lengths with integral arithmetic means",
           "value": "This result shows that prefix lengths with integral Fibonacci arithmetic means contain arithmetic progressions of every positive length. The common difference may depend on the length."
         },
         "zh": {
@@ -32,8 +32,8 @@
         "locator": "Page five, Question One dot Twenty-One, the sentence asking about arbitrarily long arithmetic progressions",
         "path": "README.md",
         "prior_credit": "Sagar Mandal and Mohan posed the question and answered it affirmatively in the third part of Theorem One dot Twenty-Two. They constructed infinitely many progressions of every length at least three.",
-        "revision": "86068cd1e65afcdc22ab9d09a36e9ca6ed50ee5c",
-        "sha256": "4063767b1a8e20c911656ba3c14afc1063851fd7d83837bf51760a0e887edf82"
+        "revision": "95e90474d94f073d6cb580229641826a2ac006e5",
+        "sha256": "39a860798bf2ef0f79413b9b1ea86cd8162272dd308b62a8ed5067cdbc6f9b2f"
       },
       "state": "preparing",
       "target_digest": "8e7ef02f3f500d1a56357cd36abe8b03d6fcb8024c5a71d65b55b057c57152bb"
