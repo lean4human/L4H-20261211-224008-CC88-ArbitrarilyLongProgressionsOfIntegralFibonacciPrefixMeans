@@ -24,6 +24,30 @@
           "value": "这一结果表明，斐波那契前缀算术平均值为整数的那些前缀长度，能组成任意正整数长度的等差数列。公差可以随项数而变。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest admitted length is one and offset zero supplies its only term. A length of zero and a zero common difference are excluded. The source construction for at least three terms also covers lengths one and two by taking the required initial segment.",
+        "correspondence": {
+          "conclusion": "For each requested positive length there is a choice of starting index and common difference for which every indexed term is an eligible prefix length.",
+          "correspondence": "The bounded integer variables correspond in both directions to the Lean natural variables. Addition of the starting index to the product of offset and common difference gives the same term, and the natural divisibility relation on the inclusive Fibonacci sum expresses its integral mean.",
+          "definitions": "The Fibonacci sequence starts with zero and one and then adds the preceding two terms. An eligible prefix length is an integer at least two that divides the sum from the first Fibonacci number through that length, with both endpoints included.",
+          "hypotheses": "The requested number of terms is positive. The starting index is at least two and the common difference is positive. The offsets are all nonnegative integers strictly below the requested number of terms.",
+          "reviewer": "site-review-V6aqxQFfzmRbot8_60cutuGY3_0RhnK8WJU6uf9mQyk",
+          "scope": "The first question is an independently posed existence question about any positive common difference. The final sentence asks about three consecutive lengths and has its own catalog entry. The original authors give a stronger infinite family whose first term equals its common difference.",
+          "source_statement": "The first question of Question One dot Twenty-One on page five asks whether the set of prefix lengths with integral Fibonacci arithmetic means contains arbitrarily long arithmetic progressions."
+        },
+        "dependencies": "The target imports Mathlib for natural Fibonacci numbers, inclusive finite intervals and finite sums, and natural-number divisibility. The independent paper proof uses Pisano periods to construct the progressions.",
+        "domains": "The requested term count, starting index, common difference, and offsets are nonnegative under the manuscript bounds, so Lean uses natural numbers for all four. The divisor and every summand are natural numbers and the divisor is at least two.",
+        "evidence": {
+          "audit_sha256": "a81ea12aafe7bdde77f25cb58458c6c254eb1fdcac2b0642db0372a3bb930cbf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a023cd15734faabd9a50a10b882dca15bea7225be59a56e9e863091cfe28a60f"
+        },
+        "nonvacuity": "Every positive term count admits the offset zero, so the conclusion necessarily tests membership of the first term. For each count the source theorem supplies a progression at least that long, whose initial segment gives the requested witnesses.",
+        "preparer": "site-publication-95e90474d94f073d6cb580229641826a2ac006e5",
+        "reviewer": "site-review-V6aqxQFfzmRbot8_60cutuGY3_0RhnK8WJU6uf9mQyk",
+        "source_sha256": "39a860798bf2ef0f79413b9b1ea86cd8162272dd308b62a8ed5067cdbc6f9b2f",
+        "target_digest": "8e7ef02f3f500d1a56357cd36abe8b03d6fcb8024c5a71d65b55b057c57152bb"
+      },
       "source": {
         "authors": [
           "Sagar Mandal",
@@ -35,7 +59,7 @@
         "revision": "95e90474d94f073d6cb580229641826a2ac006e5",
         "sha256": "39a860798bf2ef0f79413b9b1ea86cd8162272dd308b62a8ed5067cdbc6f9b2f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8e7ef02f3f500d1a56357cd36abe8b03d6fcb8024c5a71d65b55b057c57152bb"
     }
   }
