@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does $A$ contain arbitrarily long arithmetic progressions? For every positive integer $k$, do there exist integers $a \\ge 2$ and $d \\ge 1$ such that $a+jd\\in A$ for every integer $j$ with $0\\le j<k$?",
+      "id": "positive-length-and-witnesses",
+      "lean_fragment": "  ∀ length : ℕ, 0 < length →\n    ∃ first step : ℕ, 2 ≤ first ∧ 0 < step ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $a+jd\\in A$ for every integer $j$ with $0\\le j<k$?",
+      "id": "every-progression-term",
+      "lean_fragment": "      ∀ offset : ℕ, offset < length →\n        let n := first + offset * step\n        n ∣ Finset.sum (Finset.Icc 1 n) Nat.fib",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $A=\\{n\\in\\mathbb Z:n\\ge 2,\\ n\\mid\\sum_{i=1}^{n}F_i\\}$.",
+      "id": "prefix-length-membership",
+      "lean_fragment": "∃ first step : ℕ, 2 ≤ first ∧ 0 < step ∧\n      ∀ offset : ℕ, offset < length →\n        let n := first + offset * step\n        n ∣ Finset.sum (Finset.Icc 1 n) Nat.fib",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(F_n)_{n\\ge 0}$ be the Fibonacci sequence with $F_0=0$, $F_1=1$, and $F_{n+2}=F_{n+1}+F_n$ for $n\\ge 0$.",
+      "id": "fibonacci-definition-and-indexing",
+      "lean_fragment": "n ∣ Finset.sum (Finset.Icc 1 n) Nat.fib",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-95e90474d94f073d6cb580229641826a2ac006e5",
+  "reading": {
+    "en": {
+      "contribution": "For every positive number of terms, there is a finite arithmetic progression of that length whose entries are prefix lengths with integral Fibonacci arithmetic means. The common difference is positive and can depend on the chosen length.",
+      "credit": "Sagar Mandal and Mohan posed the arbitrary length question on page five of the first version of their paper and answered it affirmatively in the third part of Theorem One dot Twenty-Two. The proof appears on page twenty-seven.",
+      "motivation": "The arithmetic mean of a Fibonacci prefix is integral precisely when the prefix length divides the sum of its terms. The question asks how regularly those lengths can occur.",
+      "statement": "Does $A$ contain arbitrarily long arithmetic progressions? For every positive integer $k$, do there exist integers $a \\ge 2$ and $d \\ge 1$ such that $a+jd\\in A$ for every integer $j$ with $0\\le j<k$?",
+      "title": "Arbitrarily long arithmetic progressions of Fibonacci prefix lengths with integral arithmetic means"
+    },
+    "zh": {
+      "contribution": "对每个正整数项数，都存在一个恰有这么多项的有限等差数列，数列的每一项都是使斐波那契前缀算术平均值为整数的长度。公差为正，可以随项数选择。",
+      "credit": "Sagar Mandal 和 Mohan 在论文第一版第五页提出任意长度一问，并在定理一点二二第三部分给出肯定答案，证明见第二十七页。",
+      "motivation": "当且仅当前缀长度整除各项之和时，斐波那契前缀的算术平均值为整数。原问考察这些长度能否按任意给定项数排成等差数列。",
+      "statement": "集合 $A$ 是否含有任意长的等差数列？具体地说，对每个正整数 $k$，是否存在整数 $a\\ge 2$ 和 $d\\ge 1$，使每个满足 $0\\le j<k$ 的整数 $j$ 都有 $a+jd\\in A$？",
+      "title": "斐波那契前缀算术平均值为整数的长度能否组成任意长的等差数列"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224008-CC88-ArbitrarilyLongProgressionsOfIntegralFibonacciPrefixMeans",
+  "review_scope": {
+    "boundary_cases": "The smallest admitted length is one and offset zero supplies its only term. A length of zero and a zero common difference are excluded. The source construction for at least three terms also covers lengths one and two by taking the required initial segment.",
+    "correspondence": {
+      "conclusion": "For each requested positive length there is a choice of starting index and common difference for which every indexed term is an eligible prefix length.",
+      "correspondence": "The bounded integer variables correspond in both directions to the Lean natural variables. Addition of the starting index to the product of offset and common difference gives the same term, and the natural divisibility relation on the inclusive Fibonacci sum expresses its integral mean.",
+      "definitions": "The Fibonacci sequence starts with zero and one and then adds the preceding two terms. An eligible prefix length is an integer at least two that divides the sum from the first Fibonacci number through that length, with both endpoints included.",
+      "hypotheses": "The requested number of terms is positive. The starting index is at least two and the common difference is positive. The offsets are all nonnegative integers strictly below the requested number of terms.",
+      "reviewer": "site-review-V6aqxQFfzmRbot8_60cutuGY3_0RhnK8WJU6uf9mQyk",
+      "scope": "The first question is an independently posed existence question about any positive common difference. The final sentence asks about three consecutive lengths and has its own catalog entry. The original authors give a stronger infinite family whose first term equals its common difference.",
+      "source_statement": "The first question of Question One dot Twenty-One on page five asks whether the set of prefix lengths with integral Fibonacci arithmetic means contains arbitrarily long arithmetic progressions."
+    },
+    "dependencies": "The target imports Mathlib for natural Fibonacci numbers, inclusive finite intervals and finite sums, and natural-number divisibility. The independent paper proof uses Pisano periods to construct the progressions.",
+    "domains": "The requested term count, starting index, common difference, and offsets are nonnegative under the manuscript bounds, so Lean uses natural numbers for all four. The divisor and every summand are natural numbers and the divisor is at least two.",
+    "nonvacuity": "Every positive term count admits the offset zero, so the conclusion necessarily tests membership of the first term. For each count the source theorem supplies a progression at least that long, whose initial segment gives the requested witnesses.",
+    "preparer": "site-publication-95e90474d94f073d6cb580229641826a2ac006e5",
+    "reviewer": "site-review-V6aqxQFfzmRbot8_60cutuGY3_0RhnK8WJU6uf9mQyk",
+    "source_sha256": "39a860798bf2ef0f79413b9b1ea86cd8162272dd308b62a8ed5067cdbc6f9b2f",
+    "target_digest": "8e7ef02f3f500d1a56357cd36abe8b03d6fcb8024c5a71d65b55b057c57152bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sagar Mandal",
+      "Mohan"
+    ],
+    "locator": "Page five, Question One dot Twenty-One, the sentence asking about arbitrarily long arithmetic progressions",
+    "path": "README.md",
+    "prior_credit": "Sagar Mandal and Mohan posed the question and answered it affirmatively in the third part of Theorem One dot Twenty-Two. They constructed infinitely many progressions of every length at least three.",
+    "revision": "95e90474d94f073d6cb580229641826a2ac006e5",
+    "sha256": "39a860798bf2ef0f79413b9b1ea86cd8162272dd308b62a8ed5067cdbc6f9b2f"
+  },
+  "source_digest": "39a860798bf2ef0f79413b9b1ea86cd8162272dd308b62a8ed5067cdbc6f9b2f",
+  "sources": {
+    "README.md": {
+      "sha256": "39a860798bf2ef0f79413b9b1ea86cd8162272dd308b62a8ed5067cdbc6f9b2f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ length : ℕ, 0 < length →\n    ∃ first step : ℕ, 2 ≤ first ∧ 0 < step ∧\n      ∀ offset : ℕ, offset < length →\n        let n := first + offset * step\n        n ∣ Finset.sum (Finset.Icc 1 n) Nat.fib\n",
+    "state": "preparing",
+    "target_digest": "8e7ef02f3f500d1a56357cd36abe8b03d6fcb8024c5a71d65b55b057c57152bb"
+  },
+  "target_id": "proposition"
+}
